@@ -10,6 +10,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0C0D10">
 <link rel="stylesheet" href="assets/css/site.css">
+<style>
+  dialog.lb{border:0;background:transparent;padding:0;max-width:min(1200px,94vw);max-height:92vh;margin:auto;color:var(--ink);}
+  dialog.lb::backdrop{background:rgba(5,6,8,.88);}
+  dialog.lb img{max-width:100%;max-height:80vh;border-radius:var(--radius-sm);border:1px solid var(--line-2);margin:0 auto;background:var(--surface);}
+  dialog.lb .lb-cap{margin-top:12px;text-align:center;font-size:14px;color:var(--ink-2);}
+  dialog.lb .lb-close{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-size:22px;cursor:pointer;}
+  /* Payment Center evolution timeline */
+  .evo-desc{color:var(--ink-2);font-size:18px;line-height:1.7;max-width:860px;margin-top:22px;}
+  .evo{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.45fr);gap:24px;}
+  .evo-step{position:relative;padding-top:60px;min-width:0;}
+  .evo-n{position:absolute;top:0;left:0;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--accent);color:var(--accent);font-family:var(--disp);font-size:16px;font-weight:600;}
+  .evo-step:last-child .evo-n{background:var(--accent);color:var(--on-accent);}
+  .evo-step:not(:last-child)::before{content:"";position:absolute;top:19px;left:48px;right:-14px;height:2px;background:var(--accent);}
+  .evo-step:not(:last-child)::after{content:"";position:absolute;top:15px;right:-14px;width:8px;height:8px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg);}
+  .evo-media{display:flex;gap:8px;height:150px;}
+  .evo-thumb{flex:1 1 0;min-width:0;padding:0;border:1px solid var(--line-2);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface);cursor:zoom-in;transition:border-color .15s;}
+  .evo-thumb.rwd{flex-grow:.55;}
+  .evo-thumb:hover{border-color:var(--accent);}
+  .evo-thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;}
+  .evo-step h3{font-family:var(--disp);font-size:18px;font-weight:600;line-height:1.25;margin-top:16px;}
+  .evo-step p{font-size:14px;line-height:1.55;color:var(--muted);margin-top:6px;}
+  .lb-nav{display:none;}
+  dialog.lb.evo-open{width:min(1200px,94vw);padding-top:54px;overflow:hidden;}
+  dialog.lb.evo-open .lb-view{max-height:calc(92vh - 122px);overflow:auto;border-radius:var(--radius-sm);}
+  dialog.lb.evo-open img{max-height:none;}
+  dialog.lb.evo-open .lb-close{top:2px;right:2px;}
+  dialog.lb.evo-open .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;}
+  dialog.lb.evo-open .lb-cap{margin-top:0;}
+  dialog.lb.evo-open .lb-nav{display:block;flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font:600 14px var(--sans);cursor:pointer;}
+  dialog.lb.evo-open .lb-nav:disabled{opacity:.35;cursor:default;}
+  @media(max-width:1100px){
+    .evo{grid-template-columns:1fr;gap:40px;}
+    .evo-step{padding:0 0 0 64px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:24px;align-items:center;}
+    .evo-media{height:200px;}
+    .evo-step h3{margin-top:0;}
+    .evo-step:not(:last-child)::before{top:48px;bottom:-32px;left:19px;right:auto;width:2px;height:auto;}
+    .evo-step:not(:last-child)::after{top:auto;bottom:-32px;left:15px;right:auto;transform:rotate(135deg);}
+  }
+  @media(max-width:700px){
+    .evo-step{display:block;padding-left:56px;}
+    .evo-step h3{margin-top:14px;}
+    dialog.lb.evo-open .lb-view img{width:760px;max-width:none;}
+    dialog.lb.evo-open .lb-nav{padding:0 14px;}
+  }
+</style>
 </head>
 <body class="cs">
 
@@ -92,6 +137,60 @@
         <p>Design and build a service that lets TD credit card holders make payments with all standard payment options. I recommended a payment center built to extend beyond credit cards — a foundation other TD payment accounts, like auto and mortgage loans, could eventually be layered onto.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN EVOLUTION ============ -->
+<section id="evolution">
+  <div class="wrap">
+    <div class="sec-num">Design Evolution</div>
+    <h2 class="sec-title">TD Bank Payment Center</h2>
+    <p class="evo-desc">When I joined TD Bank, there was no way to view your TD credit card's activity, see the current balance, make a one-time payment, or create automatic payments other than by creating a money transfer from a deposit account to your credit card account. I led the design of the new "Payment Center" feature, which included desktop, responsive and native mobile (iOS &amp; Android) platforms.</p>
+    <ol class="evo">
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">1</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/TDbank-paymentCenter-discovery-initialDesigns-001.jpg" data-cap="Step 1 of 6 — Discovery &amp; Initial Concepts"><img src="assets/img/2027-gallery/TDbank-paymentCenter-discovery-initialDesigns-001.jpg" alt="Board of early Payment Center concepts, with rows of desktop and mobile screens grouped by task" loading="lazy"></button>
+        </div>
+        <div><h3>Discovery &amp; Initial Concepts</h3><p>Early design concepts mapped by task, from entry points and one-time payments to autopay and payment history.</p></div>
+      </li>
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">2</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/TDbank-transferMoney-001%20(desktop-responsiveSm).jpg" data-cap="Step 2 of 6 — Original “Transfer Money” Screen"><img src="assets/img/2027-gallery/TDbank-transferMoney-001%20(desktop-responsiveSm).jpg" alt="Transfer Your Money form with from, to, amount and frequency fields, in desktop and small responsive sizes" loading="lazy"></button>
+        </div>
+        <div><h3>Original “Transfer Money” Screen</h3><p>The starting point: paying a credit card meant filling out a transfer between accounts.</p></div>
+      </li>
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">3</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/TDbank-paymentCenter-autopay-journeyMap-001.jpg" data-cap="Step 3 of 6 — User Journey Map"><img src="assets/img/2027-gallery/TDbank-paymentCenter-autopay-journeyMap-001.jpg" alt="Autopay journey map connecting mobile screens for scheduling, managing and canceling recurring payments" loading="lazy"></button>
+        </div>
+        <div><h3>User Journey Map</h3><p>The autopay journey documented screen by screen, including stopping a series and canceling a payment.</p></div>
+      </li>
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">4</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/TD-PaymentCenter-CCmain-001.jpg" data-cap="Step 4 of 6 — New Payment Center"><img src="assets/img/2027-gallery/TD-PaymentCenter-CCmain-001.jpg" alt="First Payment Center design for TD credit cards, desktop view" loading="lazy"></button>
+        </div>
+        <div><h3>New Payment Center</h3><p>The first Payment Center design, giving credit card payments a dedicated home.</p></div>
+      </li>
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">5</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/TD-PaymentCenter-CCmain-002-wireframe.jpg" data-cap="Step 5 of 6 — Second Iteration: Wireframe"><img src="assets/img/2027-gallery/TD-PaymentCenter-CCmain-002-wireframe.jpg" alt="Annotated Payment Center wireframe with account selector, key data strip, payments panel and help panel" loading="lazy"></button>
+        </div>
+        <div><h3>Second Iteration: Wireframe</h3><p>An annotated concept putting amount due, due date and autopay in one key data strip.</p></div>
+      </li>
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">6</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/TD-PaymentCenter-CCmain-002.jpg" data-cap="Step 6 of 6 — Second Iteration: Design (desktop)"><img src="assets/img/2027-gallery/TD-PaymentCenter-CCmain-002.jpg" alt="Second Payment Center design on desktop showing minimum due, due date, autopay and scheduled payments" loading="lazy"></button>
+          <button type="button" class="evo-thumb rwd" data-full="assets/img/2027-gallery/TD-PaymentCenter-CCmain-002-rwd.jpg" data-cap="Step 6 of 6 — Second Iteration: Design (responsive)"><img src="assets/img/2027-gallery/TD-PaymentCenter-CCmain-002-rwd.jpg" alt="Second Payment Center design in a narrower responsive layout" loading="lazy"></button>
+        </div>
+        <div><h3>Second Iteration: Design</h3><p>The wireframe carried into visual design for desktop and responsive layouts.</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -234,10 +333,10 @@
     <h2 class="sec-title">The Payment Center, Across Platforms</h2>
     <p class="sec-lede">Desktop, responsive and native iOS views from the delivered payment experience.</p>
     <div class="gallery-grid">
-      <div class="gallery-item"><img src="assets/img/TD-LG-001.png" alt="TD Payment Center — large screen view"><div class="cap">Desktop — Payment Center Overview</div></div>
-      <div class="gallery-item"><img src="assets/img/TD-LG-002.png" alt="TD Payment Center — large screen, payment flow"><div class="cap">Desktop — Payment Flow</div></div>
-      <div class="gallery-item"><img src="assets/img/TD-XS-Responsive-001.png" alt="TD Payment Center — responsive view"><div class="cap">Responsive — Small Screen</div></div>
-      <div class="gallery-item"><img src="assets/img/TD-iOS-001.png" alt="TD Payment Center — native iOS view"><div class="cap">Native iOS</div></div>
+      <div class="gallery-item"><img src="assets/img/Gallery-work-samples/TD-LG-001.png" alt="TD Payment Center — large screen view"><div class="cap">Desktop — Payment Center Overview</div></div>
+      <div class="gallery-item"><img src="assets/img/Gallery-work-samples/TD-LG-002.png" alt="TD Payment Center — large screen, payment flow"><div class="cap">Desktop — Payment Flow</div></div>
+      <div class="gallery-item"><img src="assets/img/Gallery-work-samples/TD-XS-Responsive-001.png" alt="TD Payment Center — responsive view"><div class="cap">Responsive — Small Screen</div></div>
+      <div class="gallery-item"><img src="assets/img/Gallery-work-samples/TD-iOS-001.png" alt="TD Payment Center — native iOS view"><div class="cap">Native iOS</div></div>
     </div>
   </div>
 </section>
@@ -250,5 +349,42 @@
   </div>
 </footer>
 
+<dialog class="lb evo-open" id="lb" aria-label="Enlarged image">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <div class="lb-view" id="lb-view"><img id="lb-img" src="" alt=""></div>
+  <div class="lb-bar">
+    <button type="button" class="lb-nav" id="lb-prev">← Prev</button>
+    <div class="lb-cap" id="lb-cap" aria-live="polite"></div>
+    <button type="button" class="lb-nav" id="lb-next">Next →</button>
+  </div>
+</dialog>
+
+<script>
+/* Design evolution timeline: full-size view with prev/next */
+(function(){
+  var dlg=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),
+      view=document.getElementById('lb-view'),prev=document.getElementById('lb-prev'),next=document.getElementById('lb-next'),
+      evo=[].slice.call(document.querySelectorAll('.evo-thumb')),cur=0;
+  if(!dlg||!dlg.showModal) return;
+  function show(i){
+    if(i<0||i>=evo.length) return;
+    cur=i;
+    img.src=evo[i].getAttribute('data-full');
+    img.alt=evo[i].querySelector('img').alt;
+    cap.textContent=evo[i].getAttribute('data-cap');
+    prev.disabled=i===0;next.disabled=i===evo.length-1;
+    view.scrollTop=view.scrollLeft=0;
+  }
+  evo.forEach(function(b,i){b.addEventListener('click',function(){show(i);dlg.showModal();});});
+  prev.addEventListener('click',function(){show(cur-1);});
+  next.addEventListener('click',function(){show(cur+1);});
+  dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();show(cur+1);}
+  });
+  dlg.querySelector('.lb-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
 </body>
 </html>
