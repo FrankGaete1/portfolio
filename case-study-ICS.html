@@ -10,6 +10,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0C0D10">
 <link rel="stylesheet" href="assets/css/site.css">
+<style>
+  dialog.lb{border:0;background:transparent;padding:0;max-width:min(1200px,94vw);max-height:92vh;margin:auto;color:var(--ink);}
+  dialog.lb::backdrop{background:rgba(5,6,8,.88);}
+  dialog.lb img{max-width:100%;max-height:80vh;border-radius:var(--radius-sm);border:1px solid var(--line-2);margin:0 auto;background:var(--surface);}
+  dialog.lb .lb-cap{margin-top:12px;text-align:center;font-size:14px;color:var(--ink-2);}
+  dialog.lb .lb-close{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-size:22px;cursor:pointer;}
+  /* Payment Center evolution timeline */
+  .evo-desc{color:var(--ink-2);font-size:18px;line-height:1.7;max-width:860px;margin-top:22px;}
+  .evo{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.45fr);gap:24px;}
+  .evo-step{position:relative;padding-top:60px;min-width:0;}
+  .evo-n{position:absolute;top:0;left:0;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--accent);color:var(--accent);font-family:var(--disp);font-size:16px;font-weight:600;}
+  .evo-step:last-child .evo-n{background:var(--accent);color:var(--on-accent);}
+  .evo-step:not(:last-child)::before{content:"";position:absolute;top:19px;left:48px;right:-14px;height:2px;background:var(--accent);}
+  .evo-step:not(:last-child)::after{content:"";position:absolute;top:15px;right:-14px;width:8px;height:8px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg);}
+  .evo-media{display:flex;gap:8px;height:150px;}
+  .evo-thumb{flex:1 1 0;min-width:0;padding:0;border:1px solid var(--line-2);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface);cursor:zoom-in;transition:border-color .15s;}
+  .evo-thumb.rwd{flex-grow:.55;}
+  .evo-thumb:hover{border-color:var(--accent);}
+  .evo-thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;}
+  .evo-step h3{font-family:var(--disp);font-size:18px;font-weight:600;line-height:1.25;margin-top:16px;}
+  .evo-step p{font-size:14px;line-height:1.55;color:var(--muted);margin-top:6px;}
+  .evo.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;}
+  .evo.three .evo-media{height:auto;aspect-ratio:16/9;}
+  .lb-nav{display:none;}
+  dialog.lb.evo-open{width:min(1200px,94vw);padding-top:54px;overflow:hidden;}
+  dialog.lb.evo-open .lb-view{max-height:calc(92vh - 122px);overflow:auto;border-radius:var(--radius-sm);}
+  dialog.lb.evo-open img{max-height:none;}
+  dialog.lb.evo-open .lb-close{top:2px;right:2px;}
+  dialog.lb.evo-open .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;}
+  dialog.lb.evo-open .lb-cap{margin-top:0;}
+  dialog.lb.evo-open .lb-nav{display:block;flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font:600 14px var(--sans);cursor:pointer;}
+  dialog.lb.evo-open .lb-nav:disabled{opacity:.35;cursor:default;}
+  @media(max-width:1100px){
+    .evo,.evo.three{grid-template-columns:1fr;gap:40px;}
+    .evo-step{padding:0 0 0 64px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:24px;align-items:center;}
+    .evo-media{height:200px;}
+    .evo-step h3{margin-top:0;}
+    .evo-step:not(:last-child)::before{top:48px;bottom:-32px;left:19px;right:auto;width:2px;height:auto;}
+    .evo-step:not(:last-child)::after{top:auto;bottom:-32px;left:15px;right:auto;transform:rotate(135deg);}
+  }
+  @media(max-width:700px){
+    .evo-step{display:block;padding-left:56px;}
+    .evo-step h3{margin-top:14px;}
+    dialog.lb.evo-open .lb-view img{width:760px;max-width:none;}
+    dialog.lb.evo-open .lb-nav{padding:0 14px;}
+  }
+</style>
 </head>
 <body class="cs">
 
@@ -97,6 +144,38 @@
     <div class="problem-block">
       <p class="statement">"This outlines how design considerations and lifecycle were applied to one of the largest projects I worked on — a project that included several Bank and Broker applications, was a first-of-its-kind at Broadridge, and took over a year to complete."</p>
     </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN EVOLUTION ============ -->
+<section id="evolution">
+  <div class="wrap">
+    <div class="sec-num">Design Evolution</div>
+    <h2 class="sec-title">ICS Portal</h2>
+    <p class="evo-desc">The portal launched as a single dashboard. This version 2.0 concept shows how I'd evolve it today.</p>
+    <ol class="evo three">
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">1</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/Gallery-work-samples/site_ics-portal-dashboard_800x600.jpg" data-cap="ICS Portal — Step 1 of 3 — Original Version"><img src="assets/img/Gallery-work-samples/site_ics-portal-dashboard_800x600.jpg" alt="Original ICS Portal My Workplace dashboard with tracker, file management, reports, events, announcements and favorites" loading="lazy"></button>
+        </div>
+        <div><h3>Original Version</h3><p>The original dashboard gave six portlets similar weight, with one row of results in the Tracker.</p></div>
+      </li>
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">2</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/BR-ICS-Portal-V2-001-wireframe.jpg" data-cap="ICS Portal — Step 2 of 3 — Wireframe"><img src="assets/img/2027-gallery/BR-ICS-Portal-V2-001-wireframe.jpg" alt="Annotated greyscale ICS Portal wireframe with a wide tracker beside events and file management" loading="lazy"></button>
+        </div>
+        <div><h3>Wireframe</h3><p>A new layout gives the Tracker most of the page and turns three portlets into page links.</p></div>
+      </li>
+      <li class="evo-step">
+        <span class="evo-n" aria-hidden="true">3</span>
+        <div class="evo-media">
+          <button type="button" class="evo-thumb" data-full="assets/img/2027-gallery/BR-ICS-Portal-V2-001.jpg" data-cap="ICS Portal — Step 3 of 3 — New Design Concept"><img src="assets/img/2027-gallery/BR-ICS-Portal-V2-001.jpg" alt="ICS Portal 2.0 concept showing 10 matching enrollment numbers for 123ABC, with a calendar and file upload area" loading="lazy"></button>
+        </div>
+        <div><h3>New Design Concept</h3><p>A cleaner workplace where a partial enrollment number brings up every match, highlighted.</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -258,7 +337,7 @@
     <h2 class="sec-title">The ICS Portal — Unified Dashboard</h2>
     <p class="sec-lede">A single, cross-application dashboard replacing what used to be separate sign-ins for every licensed ICS application.</p>
     <div class="showcase-img">
-      <img src="assets/img/site_ics-portal-dashboard_800x600.jpg" alt="Broadridge ICS Portal dashboard">
+      <img src="assets/img/Gallery-work-samples/site_ics-portal-dashboard_800x600.jpg" alt="Broadridge ICS Portal dashboard">
       <div class="cap">Broadridge ICS Portal — MyService.Broadridge.com</div>
     </div>
   </div>
@@ -272,5 +351,42 @@
   </div>
 </footer>
 
+<dialog class="lb evo-open" id="lb" aria-label="Enlarged image">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <div class="lb-view" id="lb-view"><img id="lb-img" src="" alt=""></div>
+  <div class="lb-bar">
+    <button type="button" class="lb-nav" id="lb-prev">← Prev</button>
+    <div class="lb-cap" id="lb-cap" aria-live="polite"></div>
+    <button type="button" class="lb-nav" id="lb-next">Next →</button>
+  </div>
+</dialog>
+
+<script>
+/* Design evolution timeline: full-size view with prev/next */
+(function(){
+  var dlg=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),
+      view=document.getElementById('lb-view'),prev=document.getElementById('lb-prev'),next=document.getElementById('lb-next'),
+      evo=[].slice.call(document.querySelectorAll('.evo-thumb')),cur=0;
+  if(!dlg||!dlg.showModal) return;
+  function show(i){
+    if(i<0||i>=evo.length) return;
+    cur=i;
+    img.src=evo[i].getAttribute('data-full');
+    img.alt=evo[i].querySelector('img').alt;
+    cap.textContent=evo[i].getAttribute('data-cap');
+    prev.disabled=i===0;next.disabled=i===evo.length-1;
+    view.scrollTop=view.scrollLeft=0;
+  }
+  evo.forEach(function(b,i){b.addEventListener('click',function(){show(i);dlg.showModal();});});
+  prev.addEventListener('click',function(){show(cur-1);});
+  next.addEventListener('click',function(){show(cur+1);});
+  dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();show(cur+1);}
+  });
+  dlg.querySelector('.lb-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
 </body>
 </html>
